@@ -892,7 +892,7 @@ render();
 /* lesson playlist */
 const LESSONS = [
   ["تعرّف على الكوري","أول درس في الكورس: نتعرّف على اللغة الكورية وحروف الهانغول، ونعرف هنمشي إزاي خطوة بخطوة.","videos/HanaDul_Course_Hangul_L0_Intro_REVIEW.mp4"],
-  ["الكوري بيتكتب إزاي؟","هتعرف إن الكلام الكوري بيتكتب في مربعات، وكل مربع مقطع واحد فيه حرفين أو تلاتة."],
+  ["الكوري بيتكتب إزاي؟","هتعرف إن الكلام الكوري بيتكتب في مربعات، وكل مربع مقطع واحد فيه حرفين أو تلاتة.","videos/HanaDul_Course_Hangul_L1_REVIEW.mp4","videos/HanaDul_Course_Lesson1_Thumbnail.png"],
   ["الحروف المتحركة الأساسية","ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ونطق كل واحد منهم مقارنةً بالحركات في العربي."],
   ["الحروف الساكنة (1)","ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ، والحروف اللي ليها نطقين حسب مكانها في الكلمة."],
   ["الحروف الساكنة (2)","ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ، والفرق بين الحرف العادي والحرف اللي بنَفَس."],
@@ -926,6 +926,9 @@ function showPlayer(){
   const old = p.querySelector("video"); if (old) old.remove();
   const src = LESSONS[lessonIdx][2] || "";
   p.dataset.src = src;
+  const poster = LESSONS[lessonIdx][3] || "";
+  p.style.backgroundImage = poster ? "url('" + poster + "')" : "";
+  p.style.backgroundSize = "cover"; p.style.backgroundPosition = "center";
   $("play").hidden = false; $("soon").hidden = false;
   $("soon").textContent = src ? "▶ شغّل الدرس" : "الفيديو قريباً";
 }
@@ -933,7 +936,7 @@ $("play").addEventListener("click", () => {
   const p = document.querySelector(".player"), src = p.dataset.src;
   if (!src) { $("soon").textContent = "الفيديو بيتجهّز وهينزل قريب 🎬"; return; }
   const v = document.createElement("video");
-  v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata";
+  v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata"; v.poster = LESSONS[lessonIdx][3] || "";
   v.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:2");
   p.appendChild(v);
   $("play").hidden = true; $("soon").hidden = true;
