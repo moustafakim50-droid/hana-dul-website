@@ -575,7 +575,7 @@ footer a:hover{color:var(--sun)}
             <li>تركيب المقاطع والحرف الأخير <span class="ko">받침</span></li>
             <li>قراءة لافتات ومنيوهات حقيقية</li>
           </ul>
-          <div class="meta"><span>🎬 8 فيديوهات</span><span>🎮 تمارين</span></div>
+          <div class="meta"><span>🎬 9 فيديوهات</span><span>🎮 تمارين</span></div>
           <a class="btn" href="#lesson">شوف الدروس</a>
         </article>
         <article class="course">
@@ -637,7 +637,7 @@ footer a:hover{color:var(--sun)}
             <svg class="char peek-t" viewBox="0 0 120 120" aria-hidden="true"><use href="#tiger"/></svg>
           </div>
           <div class="player-info">
-            <span class="num" id="l-num">الدرس 1 من 8</span>
+            <span class="num" id="l-num">الدرس 0 من 8</span>
             <h3 id="l-title"></h3>
             <p id="l-desc"></p>
             <div class="after"><span>🎮 بعد الفيديو: تمرين تفاعلي على الدرس</span><a class="btn sm" href="#practice">جرّب التمرين</a></div>
@@ -891,6 +891,7 @@ render();
 
 /* lesson playlist */
 const LESSONS = [
+  ["تعرّف على الكوري","أول درس في الكورس: نتعرّف على اللغة الكورية وحروف الهانغول، ونعرف هنمشي إزاي خطوة بخطوة.","videos/HanaDul_Course_Hangul_L0_Intro_REVIEW.mp4"],
   ["الكوري بيتكتب إزاي؟","هتعرف إن الكلام الكوري بيتكتب في مربعات، وكل مربع مقطع واحد فيه حرفين أو تلاتة."],
   ["الحروف المتحركة الأساسية","ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ونطق كل واحد منهم مقارنةً بالحركات في العربي."],
   ["الحروف الساكنة (1)","ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ، والحروف اللي ليها نطقين حسب مكانها في الكلمة."],
@@ -908,19 +909,34 @@ function renderPlaylist(){
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>' + (i === 0 ? '<span class="free">مجاني</span>' : '');
+    b.innerHTML = '<span class="n">' + i + '</span><span></span>' + (i === 0 ? '<span class="free">مجاني</span>' : '');
     b.children[1].textContent = l[0];
     b.setAttribute("aria-current", i === lessonIdx ? "true" : "false");
     b.addEventListener("click", () => { lessonIdx = i; renderPlaylist(); });
     li.appendChild(b);
     ol.appendChild(li);
   });
-  $("l-num").textContent = "الدرس " + (lessonIdx + 1) + " من " + LESSONS.length;
+  $("l-num").textContent = "الدرس " + lessonIdx + " من " + (LESSONS.length - 1);
   $("l-title").textContent = LESSONS[lessonIdx][0];
   $("l-desc").textContent = LESSONS[lessonIdx][1];
+  showPlayer();
+}
+function showPlayer(){
+  const p = document.querySelector(".player");
+  const old = p.querySelector("video"); if (old) old.remove();
+  const src = LESSONS[lessonIdx][2] || "";
+  p.dataset.src = src;
+  $("play").hidden = false; $("soon").hidden = false;
+  $("soon").textContent = src ? "▶ شغّل الدرس" : "الفيديو قريباً";
 }
 $("play").addEventListener("click", () => {
-  $("soon").textContent = "الفيديو بيتجهّز وهينزل قريب 🎬";
+  const p = document.querySelector(".player"), src = p.dataset.src;
+  if (!src) { $("soon").textContent = "الفيديو بيتجهّز وهينزل قريب 🎬"; return; }
+  const v = document.createElement("video");
+  v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata";
+  v.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:2");
+  p.appendChild(v);
+  $("play").hidden = true; $("soon").hidden = true;
 });
 renderPlaylist();
 
