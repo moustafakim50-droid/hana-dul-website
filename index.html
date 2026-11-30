@@ -923,12 +923,13 @@ function renderPlaylist(){
 }
 function showPlayer(){
   const p = document.querySelector(".player");
-  const old = p.querySelector("video"); if (old) old.remove();
+  p.querySelectorAll("video").forEach(x => x.remove());
   const src = LESSONS[lessonIdx][2] || "";
   p.dataset.src = src;
   const poster = LESSONS[lessonIdx][3] || "";
   p.style.backgroundImage = poster ? "url('" + poster + "')" : "";
   p.style.backgroundSize = "cover"; p.style.backgroundPosition = "center";
+  if (src && !poster) { const pv = document.createElement("video"); pv.src = src + "#t=5"; pv.preload = "metadata"; pv.muted = true; pv.playsInline = true; pv.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"); p.insertBefore(pv, p.firstChild); }
   $("play").hidden = false; $("soon").hidden = false;
   $("soon").textContent = src ? "▶ شغّل الدرس" : "الفيديو قريباً";
 }
