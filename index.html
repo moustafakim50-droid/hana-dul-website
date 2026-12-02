@@ -753,7 +753,7 @@ footer a:hover{color:var(--sun)}
             <span class="num" id="l-num">الدرس 0 من 8</span>
             <h3 id="l-title"></h3>
             <p id="l-desc"></p>
-            <div class="after"><span>🎮 بعد الفيديو: تمرين تفاعلي على الدرس</span><a class="btn sm" id="l-drill" href="practice/lesson-0.html">روح اعمل التمرين التفاعلي ←</a><a class="btn white sm" id="l-sum" href="img/lessons/summary-0.png" target="_blank" rel="noopener">📌 ملخص الدرس</a></div>
+            <div class="after"><span>🎮 بعد الفيديو: تمرين تفاعلي على الدرس</span><a class="btn sm" id="l-drill" href="practice/lesson-0.html">روح اعمل التمرين التفاعلي ←</a><a class="btn white sm" id="l-sum" href="img/lessons/summary-0.png" target="_blank" rel="noopener">📌 ملخص الدرس</a><a class="btn white sm" id="l-wb" href="workbooks/HanaDul_Lesson0_Workbook.pdf" target="_blank" rel="noopener">📒 الكراسة PDF</a></div>
           </div>
         </div>
         <div class="playlist">
@@ -1050,6 +1050,7 @@ function renderPlaylist(){
   const hasPage = lessonIdx <= 4;
   $("l-drill").href = hasPage ? "practice/lesson-" + lessonIdx + ".html" : "#drills";
   $("l-sum").hidden = !hasPage; if (hasPage) $("l-sum").href = "img/lessons/summary-" + lessonIdx + ".png";
+  $("l-wb").hidden = !hasPage; if (hasPage) $("l-wb").href = "workbooks/HanaDul_Lesson" + lessonIdx + "_Workbook.pdf";
   showPlayer();
 }
 function showPlayer(){
